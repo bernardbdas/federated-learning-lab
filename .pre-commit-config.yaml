@@ -1,0 +1,27 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types_or: [python, pyi, jupyter]
+        require_serial: true
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types_or: [python, pyi, jupyter]
+        require_serial: true
+      - id: nbqa-mdformat
+        name: mdformat (notebook markdown)
+        entry: uv run nbqa mdformat --nbqa-md --number
+        language: system
+        types: [jupyter]
+        require_serial: true
+      - id: mdformat
+        name: mdformat (markdown files)
+        entry: uv run mdformat --number
+        language: system
+        types: [markdown]
+        require_serial: true
